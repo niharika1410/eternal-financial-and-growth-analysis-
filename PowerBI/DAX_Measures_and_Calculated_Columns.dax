@@ -1,0 +1,169 @@
+// ============================================================================
+// Project: Eternal Financial & Growth Analysis
+// File: DAX_Measures_and_Calculated_Columns.dax
+// Description: Production-ready DAX measures and calculated columns for Power BI
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. BASE FINANCIAL MEASURES
+// ----------------------------------------------------------------------------
+
+Total Revenue (Cr) = 
+SUM(fact_financials[revenue_operations_inr_cr])
+
+Total Expenses (Cr) = 
+SUM(fact_financials[total_expenses_inr_cr])
+
+Adjusted EBITDA (Cr) = 
+SUM(fact_financials[adjusted_ebitda_inr_cr])
+
+Reported EBITDA (Cr) = 
+SUM(fact_financials[reported_ebitda_inr_cr])
+
+Profit After Tax (Cr) = 
+SUM(fact_financials[pat_inr_cr])
+
+Total GOV (Cr) = 
+SUM(fact_financials[gov_total_inr_cr])
+
+Total Orders (Mn) = 
+SUM(fact_financials[orders_total_millions])
+
+// ----------------------------------------------------------------------------
+// 2. MARGIN & RATIO MEASURES
+// ----------------------------------------------------------------------------
+
+Adjusted EBITDA Margin % = 
+DIVIDE([Adjusted EBITDA (Cr)], [Total Revenue (Cr)], 0)
+
+PAT Margin % = 
+DIVIDE([Profit After Tax (Cr)], [Total Revenue (Cr)], 0)
+
+Delivery Cost % of Revenue = 
+DIVIDE(SUM(fact_financials[delivery_fulfillment_exp_inr_cr]), [Total Revenue (Cr)], 0)
+
+Employee Cost % of Revenue = 
+DIVIDE(SUM(fact_financials[employee_benefits_exp_inr_cr]), [Total Revenue (Cr)], 0)
+
+Marketing Cost % of Revenue = 
+DIVIDE(SUM(fact_financials[ad_sales_promotion_exp_inr_cr]), [Total Revenue (Cr)], 0)
+
+Other Overhead % of Revenue = 
+DIVIDE(SUM(fact_financials[other_expenses_inr_cr]), [Total Revenue (Cr)], 0)
+
+Total Expense Ratio % = 
+DIVIDE([Total Expenses (Cr)], [Total Revenue (Cr)], 0)
+
+// ----------------------------------------------------------------------------
+// 3. OPERATIONAL & UNIT ECONOMICS MEASURES
+// ----------------------------------------------------------------------------
+
+Consolidated AOV (INR) = 
+DIVIDE([Total GOV (Cr)] * 10000000, [Total Orders (Mn)] * 1000000, 0)
+
+Revenue Per Order (INR) = 
+DIVIDE([Total Revenue (Cr)] * 10000000, [Total Orders (Mn)] * 1000000, 0)
+
+Blended Take Rate % = 
+DIVIDE([Total Revenue (Cr)], [Total GOV (Cr)], 0)
+
+// ----------------------------------------------------------------------------
+// 4. YEAR-OVER-YEAR (YoY) & PERIOD-OVER-PERIOD (PoP) TIME INTELLIGENCE
+// ----------------------------------------------------------------------------
+
+Revenue Prior Year (Cr) = 
+CALCULATE(
+    [Total Revenue (Cr)],
+    OFFSET(-4, ORDERBY(dim_period[quarter_order], ASC))
+)
+
+Revenue YoY Growth % = 
+VAR CurrentRev = [Total Revenue (Cr)]
+VAR PriorRev = [Revenue Prior Year (Cr)]
+RETURN
+    IF(
+        NOT ISBLANK(PriorRev) && PriorRev > 0,
+        DIVIDE(CurrentRev - PriorRev, PriorRev),
+        BLANK()
+    )
+
+GOV Prior Year (Cr) = 
+CALCULATE(
+    [Total GOV (Cr)],
+    OFFSET(-4, ORDERBY(dim_period[quarter_order], ASC))
+)
+
+GOV YoY Growth % = 
+VAR CurrentGOV = [Total GOV (Cr)]
+VAR PriorGOV = [GOV Prior Year (Cr)]
+RETURN
+    IF(
+        NOT ISBLANK(PriorGOV) && PriorGOV > 0,
+        DIVIDE(CurrentGOV - PriorGOV, PriorGOV),
+        BLANK()
+    )
+
+Orders YoY Growth % = 
+VAR CurrentOrders = [Total Orders (Mn)]
+VAR PriorOrders = CALCULATE([Total Orders (Mn)], OFFSET(-4, ORDERBY(dim_period[quarter_order], ASC)))
+RETURN
+    IF(
+        NOT ISBLANK(PriorOrders) && PriorOrders > 0,
+        DIVIDE(CurrentOrders - PriorOrders, PriorOrders),
+        BLANK()
+    )
+
+// ----------------------------------------------------------------------------
+// 5. SEGMENT-SPECIFIC MEASURES (fact_segment_performance)
+// ----------------------------------------------------------------------------
+
+Segment Revenue (Cr) = 
+SUM(fact_segment_performance[segment_revenue_inr_cr])
+
+Segment GOV (Cr) = 
+SUM(fact_segment_performance[segment_gov_inr_cr])
+
+Segment Adj EBITDA (Cr) = 
+SUM(fact_segment_performance[adjusted_ebitda_inr_cr])
+
+Segment Contribution Margin % = 
+AVERAGE(fact_segment_performance[contribution_margin_pct]) / 100
+
+Segment Take Rate % = 
+DIVIDE([Segment Revenue (Cr)], [Segment GOV (Cr)], 0)
+
+Segment Revenue Share % = 
+DIVIDE(
+    [Segment Revenue (Cr)],
+    CALCULATE([Segment Revenue (Cr)], ALL(fact_segment_performance[segment_name])),
+    0
+)
+
+// ----------------------------------------------------------------------------
+// 6. OPERATIONAL KPI MEASURES (fact_operational_kpis)
+// ----------------------------------------------------------------------------
+
+Blinkit Dark Stores Count = 
+MAX(fact_operational_kpis[blinkit_dark_stores])
+
+Blinkit Store Throughput (Lakhs/Day) = 
+MAX(fact_operational_kpis[blinkit_avg_gov_per_store_day_lakhs])
+
+Food Delivery MTU (Mn) = 
+MAX(fact_operational_kpis[food_delivery_mtu_mn])
+
+Hyperpure Active Merchants = 
+MAX(fact_operational_kpis[hyperpure_billed_merchants])
+
+// ----------------------------------------------------------------------------
+// 7. FORMATTED KPI CARDS & STATUS TAGS (Dynamic Formatting)
+// ----------------------------------------------------------------------------
+
+Profitability Badge = 
+SWITCH(
+    TRUE(),
+    [Profit After Tax (Cr)] > 100, "🟢 Strong Profit",
+    [Profit After Tax (Cr)] > 0,   "🟡 Profitable",
+    [Adjusted EBITDA (Cr)] > 0,    "🔵 EBITDA Positive",
+    "🔴 Loss Making"
+)

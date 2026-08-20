@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="codeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#131E32"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1200" height="60" fill="#131E32" stroke="#334155" stroke-width="1"/>
+  <rect x="25" y="14" width="70" height="32" rx="6" fill="#3B82F6"/>
+  <text x="60" y="35" fill="#FFFFFF" font-family="-apple-system, Segoe UI, Roboto" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="1">SQL</text>
+  <text x="110" y="32" fill="#F8FAFC" font-family="-apple-system, Segoe UI, Roboto" font-size="16" font-weight="700">Relational SQL Analysis Layer — Schema &amp; Analytical Queries</text>
+  <text x="110" y="48" fill="#94A3B8" font-family="-apple-system, Segoe UI, Roboto" font-size="11">Standard ANSI SQL Execution Preview: SELECT, JOIN, GROUP BY, CASE WHEN</text>
+
+  <!-- Split Code IDE Window (Left: SQL, Right: Query Output) -->
+  <!-- Left Window: SQL Editor -->
+  <g transform="translate(25, 75)">
+    <rect width="560" height="575" rx="8" fill="url(#codeBg)" stroke="#334155" stroke-width="1"/>
+    <!-- Window Controls -->
+    <circle cx="20" cy="20" r="5" fill="#EF4444"/>
+    <circle cx="36" cy="20" r="5" fill="#F59E0B"/>
+    <circle cx="52" cy="20" r="5" fill="#10B981"/>
+    <text x="75" y="24" fill="#94A3B8" font-family="Segoe UI, monospace" font-size="11">04_growth_and_segment_queries.sql</text>
+
+    <!-- SQL Code Lines -->
+    <g transform="translate(20, 50)" font-family="Consolas, 'Courier New', monospace" font-size="12" line-height="1.5">
+      <text x="0" y="20" fill="#64748B">-- Query: Segment Growth &amp; Profitability Inflection</text>
+      <text x="0" y="45" fill="#38BDF8"><tspan fill="#F43F5E">SELECT</tspan></text>
+      <text x="20" y="68" fill="#CBD5E1">p.quarter,</text>
+      <text x="20" y="90" fill="#CBD5E1">s.segment_name,</text>
+      <text x="20" y="112" fill="#CBD5E1">s.segment_revenue_inr_cr <tspan fill="#F43F5E">AS</tspan> revenue_cr,</text>
+      <text x="20" y="134" fill="#CBD5E1">s.segment_gov_inr_cr <tspan fill="#F43F5E">AS</tspan> gov_cr,</text>
+      <text x="20" y="156" fill="#F43F5E">ROUND<tspan fill="#CBD5E1">((s.segment_revenue_inr_cr / s.segment_gov_inr_cr) * </tspan><tspan fill="#FBBF24">100</tspan><tspan fill="#CBD5E1">, </tspan><tspan fill="#FBBF24">2</tspan><tspan fill="#CBD5E1">)</tspan></text>
+      <text x="40" y="178" fill="#CBD5E1"><tspan fill="#F43F5E">AS</tspan> take_rate_pct,</text>
+      <text x="20" y="200" fill="#CBD5E1">s.contribution_margin_pct,</text>
+      <text x="20" y="222" fill="#CBD5E1">s.adjusted_ebitda_inr_cr <tspan fill="#F43F5E">AS</tspan> adj_ebitda_cr,</text>
+      <text x="20" y="244" fill="#F43F5E">CASE</text>
+      <text x="40" y="266" fill="#CBD5E1"><tspan fill="#F43F5E">WHEN</tspan> s.adjusted_ebitda_inr_cr &gt; <tspan fill="#FBBF24">0</tspan> <tspan fill="#F43F5E">THEN</tspan> <tspan fill="#34D399">'Profitable'</tspan></text>
+      <text x="40" y="288" fill="#CBD5E1"><tspan fill="#F43F5E">WHEN</tspan> s.contribution_margin_pct &gt; <tspan fill="#FBBF24">0</tspan> <tspan fill="#F43F5E">THEN</tspan> <tspan fill="#FBBF24">'Contribution Positive'</tspan></text>
+      <text x="40" y="310" fill="#CBD5E1"><tspan fill="#F43F5E">ELSE</tspan> <tspan fill="#F87171">'Loss Making'</tspan></text>
+      <text x="20" y="332" fill="#F43F5E">END AS <tspan fill="#CBD5E1">segment_status</tspan></text>
+      <text x="0" y="354" fill="#F43F5E">FROM <tspan fill="#CBD5E1">fact_segment_performance s</tspan></text>
+      <text x="0" y="376" fill="#F43F5E">JOIN <tspan fill="#CBD5E1">dim_period p </tspan><tspan fill="#F43F5E">ON</tspan><tspan fill="#CBD5E1"> s.period_id = p.period_id</tspan></text>
+      <text x="0" y="398" fill="#F43F5E">WHERE <tspan fill="#CBD5E1">p.quarter = </tspan><tspan fill="#34D399">'Q3 FY25'</tspan></text>
+      <text x="0" y="420" fill="#F43F5E">ORDER BY <tspan fill="#CBD5E1">s.segment_revenue_inr_cr </tspan><tspan fill="#F43F5E">DESC</tspan><tspan fill="#CBD5E1">;</tspan></text>
+    </g>
+
+    <!-- Run Status Bar -->
+    <rect x="0" y="535" width="560" height="40" fill="#0F172A" rx="0 0 8 8" stroke="#334155" stroke-width="1"/>
+    <circle cx="20" cy="555" r="4" fill="#10B981"/>
+    <text x="32" y="559" fill="#94A3B8" font-family="Segoe UI" font-size="11">Status: <tspan fill="#34D399" font-weight="600">Query Executed Successfully (4 rows affected in 8ms)</tspan></text>
+  </g>
+
+  <!-- Right Window: Query Execution Output Table -->
+  <g transform="translate(605, 75)">
+    <rect width="570" height="575" rx="8" fill="url(#codeBg)" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="30" fill="#F8FAFC" font-family="Segoe UI" font-size="14" font-weight="700">Query Output Result Set</text>
+    <text x="20" y="48" fill="#94A3B8" font-family="Segoe UI" font-size="11">Relational tabular representation for Q3 FY25 Segment Economics</text>
+
+    <!-- Table Canvas -->
+    <g transform="translate(15, 65)">
+      <!-- Header -->
+      <rect width="540" height="32" fill="#131E32" rx="4"/>
+      <text x="10" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">quarter</text>
+      <text x="70" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">segment_name</text>
+      <text x="210" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">rev_cr</text>
+      <text x="270" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">gov_cr</text>
+      <text x="330" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">take_rate</text>
+      <text x="400" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">ebitda_cr</text>
+      <text x="470" y="21" fill="#94A3B8" font-family="Segoe UI" font-size="10" font-weight="700">status</text>
+
+      <!-- Row 1 -->
+      <g transform="translate(0, 40)">
+        <rect width="540" height="42" fill="rgba(255,255,255,0.02)" rx="2"/>
+        <text x="10" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">Q3 FY25</text>
+        <text x="70" y="26" fill="#E23744" font-family="Segoe UI" font-size="11" font-weight="600">Food Delivery</text>
+        <text x="210" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">2,138.00</text>
+        <text x="270" y="26" fill="#94A3B8" font-family="Segoe UI" font-size="11">10,320.00</text>
+        <text x="330" y="26" fill="#CBD5E1" font-family="Segoe UI" font-size="11">20.72%</text>
+        <text x="400" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">+387.00</text>
+        <text x="470" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">Profitable</text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(0, 90)">
+        <rect width="540" height="42" fill="rgba(255,255,255,0.02)" rx="2"/>
+        <text x="10" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">Q3 FY25</text>
+        <text x="70" y="26" fill="#F59E0B" font-family="Segoe UI" font-size="11" font-weight="600">Hyperpure (B2B)</text>
+        <text x="210" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">1,660.00</text>
+        <text x="270" y="26" fill="#94A3B8" font-family="Segoe UI" font-size="11">1,660.00</text>
+        <text x="330" y="26" fill="#CBD5E1" font-family="Segoe UI" font-size="11">100.00%</text>
+        <text x="400" y="26" fill="#F87171" font-family="Segoe UI" font-size="11">-15.00</text>
+        <text x="470" y="26" fill="#FBBF24" font-family="Segoe UI" font-size="11">Loss Making</text>
+      </g>
+
+      <!-- Row 3 -->
+      <g transform="translate(0, 140)">
+        <rect width="540" height="42" fill="rgba(16, 185, 129, 0.05)" rx="2"/>
+        <text x="10" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">Q3 FY25</text>
+        <text x="70" y="26" fill="#10B981" font-family="Segoe UI" font-size="11" font-weight="600">Blinkit</text>
+        <text x="210" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">1,412.00</text>
+        <text x="270" y="26" fill="#94A3B8" font-family="Segoe UI" font-size="11">7,815.00</text>
+        <text x="330" y="26" fill="#CBD5E1" font-family="Segoe UI" font-size="11">18.07%</text>
+        <text x="400" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">+22.00</text>
+        <text x="470" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">Profitable*</text>
+      </g>
+
+      <!-- Row 4 -->
+      <g transform="translate(0, 190)">
+        <rect width="540" height="42" fill="rgba(255,255,255,0.02)" rx="2"/>
+        <text x="10" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">Q3 FY25</text>
+        <text x="70" y="26" fill="#8B5CF6" font-family="Segoe UI" font-size="11" font-weight="600">Going-Out</text>
+        <text x="210" y="26" fill="#F8FAFC" font-family="Segoe UI" font-size="11">205.00</text>
+        <text x="270" y="26" fill="#94A3B8" font-family="Segoe UI" font-size="11">205.00</text>
+        <text x="330" y="26" fill="#CBD5E1" font-family="Segoe UI" font-size="11">100.00%</text>
+        <text x="400" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">+28.00</text>
+        <text x="470" y="26" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">Profitable</text>
+      </g>
+
+      <!-- Analytical Commentary Box -->
+      <g transform="translate(0, 260)">
+        <rect width="540" height="215" fill="#0F172A" rx="6" stroke="#334155" stroke-width="1"/>
+        <text x="15" y="25" fill="#38BDF8" font-family="Segoe UI" font-size="12" font-weight="700">ANALYTICAL INTERPRETATION</text>
+        <text x="15" y="55" fill="#CBD5E1" font-family="Segoe UI" font-size="11">1. Blinkit achieved its first EBITDA positive quarter in Q3 FY25</text>
+        <text x="28" y="73" fill="#94A3B8" font-family="Segoe UI" font-size="10">(+₹22 Cr vs -₹133 Cr in Q1 FY23).</text>
+        <text x="15" y="100" fill="#CBD5E1" font-family="Segoe UI" font-size="11">2. Food delivery remains the core profit engine generating ₹387 Cr</text>
+        <text x="28" y="118" fill="#94A3B8" font-family="Segoe UI" font-size="10">in quarterly EBITDA at a healthy 7.8% contribution margin.</text>
+        <text x="15" y="145" fill="#CBD5E1" font-family="Segoe UI" font-size="11">3. Hyperpure is operating close to breakeven (-₹15 Cr) while</text>
+        <text x="28" y="163" fill="#94A3B8" font-family="Segoe UI" font-size="10">delivering ₹1,660 Cr in supply chain revenue.</text>
+        <text x="15" y="195" fill="#34D399" font-family="Segoe UI" font-size="11" font-weight="600">✓ Demonstrates strong full-portfolio profitability transition.</text>
+      </g>
+    </g>
+  </g>
+</svg>

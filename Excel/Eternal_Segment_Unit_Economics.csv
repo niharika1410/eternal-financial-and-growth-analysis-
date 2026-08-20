@@ -1,0 +1,17 @@
+Quarter,Fiscal_Year,Segment,Segment_Revenue_Cr,Segment_GOV_Cr,Revenue_Share_Pct,GOV_Share_Pct,Take_Rate_Pct,Contribution_Margin_Pct,Adjusted_EBITDA_Cr,EBITDA_to_GOV_Pct,Key_Driver
+Q1 FY23,FY23,Food Delivery,1172,6430,82.89%,84.49%,18.23%,2.80%,-112,-1.74%,Core Business Maturing
+Q1 FY23,FY23,Quick Commerce (Blinkit),164,1186,11.60%,15.58%,13.83%,-17.30%,-133,-11.21%,Integration & Dark Store Setup
+Q1 FY23,FY23,Hyperpure (B2B),273,273,19.31%,N/A,100.00%,-3.20%,-44,-16.12%,Supply Chain Scaling
+Q1 FY23,FY23,Going-Out & Others,42,42,2.97%,N/A,100.00%,12.50%,-5,-11.90%,Dining Monetization
+Q1 FY24,FY24,Food Delivery,1499,7318,62.05%,77.34%,20.48%,6.40%,181,2.47%,Profit Inflection Point
+Q1 FY24,FY24,Quick Commerce (Blinkit),384,2144,15.90%,22.66%,17.91%,-0.60%,-19,-0.89%,Near Contribution Breakeven
+Q1 FY24,FY24,Hyperpure (B2B),617,617,25.54%,N/A,100.00%,-2.20%,-35,-5.67%,Procurement Efficiency
+Q1 FY24,FY24,Going-Out & Others,64,64,2.65%,N/A,100.00%,16.20%,-2,-3.12%,Events Pilot
+Q4 FY24,FY24,Food Delivery,1739,8439,48.82%,67.69%,20.61%,7.50%,286,3.39%,Steady Cash Cow
+Q4 FY24,FY24,Quick Commerce (Blinkit),769,4027,21.59%,32.31%,19.10%,3.90%,-37,-0.92%,Positive Contribution Phase
+Q4 FY24,FY24,Hyperpure (B2B),951,951,26.70%,N/A,100.00%,-1.10%,-23,-2.42%,High Operating Scale
+Q4 FY24,FY24,Going-Out & Others,103,103,2.89%,N/A,100.00%,19.20%,11,10.68%,District Carve-Out
+Q3 FY25,FY25,Food Delivery,2138,10320,39.48%,56.91%,20.72%,7.80%,387,3.75%,High Cash Flow Anchor
+Q3 FY25,FY25,Quick Commerce (Blinkit),1412,7815,26.08%,43.09%,18.07%,4.60%,22,0.28%,Adj EBITDA Positive Milestone
+Q3 FY25,FY25,Hyperpure (B2B),1660,1660,30.66%,N/A,100.00%,-0.40%,-15,-0.90%,Near Operating Breakeven
+Q3 FY25,FY25,Going-Out & Others,205,205,3.79%,N/A,100.00%,21.40%,28,13.66%,District Entertainment Engine

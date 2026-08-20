@@ -1,0 +1,43 @@
+fiscal_year,line_item,category,amount_inr_cr,source
+FY23,Profit Before Tax,Operating Activities,-1008,Annual Report FY23
+FY23,Depreciation and Amortization,Operating Activities,467,Annual Report FY23
+FY23,Share-Based Payment Expense (ESOP),Operating Activities,561,Annual Report FY23
+FY23,Finance Costs,Operating Activities,68,Annual Report FY23
+FY23,Interest and Dividend Income,Operating Activities,-677,Annual Report FY23
+FY23,Working Capital Changes,Operating Activities,402,Annual Report FY23
+FY23,Income Tax Paid,Operating Activities,-18,Annual Report FY23
+FY23,Net Cash from Operating Activities,Operating Activities,-205,Annual Report FY23
+FY23,Purchase of Property Plant and Equipment,Investing Activities,-608,Annual Report FY23
+FY23,Purchase of Intangible Assets,Investing Activities,-73,Annual Report FY23
+FY23,Purchase of Investments,Investing Activities,-12480,Annual Report FY23
+FY23,Proceeds from Sale of Investments,Investing Activities,12285,Annual Report FY23
+FY23,Interest and Dividend Income Received,Investing Activities,620,Annual Report FY23
+FY23,Net Cash from Investing Activities,Investing Activities,-256,Annual Report FY23
+FY23,Repayment of Lease Liabilities,Financing Activities,-213,Annual Report FY23
+FY23,Interest Paid on Lease Liabilities,Financing Activities,-52,Annual Report FY23
+FY23,Proceeds from Share Issuance (ESOP),Financing Activities,32,Annual Report FY23
+FY23,Net Cash from Financing Activities,Financing Activities,-233,Annual Report FY23
+FY23,Net Change in Cash and Cash Equivalents,Net Change,-694,Annual Report FY23
+FY23,Cash at Beginning of Year,Opening Balance,2106,Annual Report FY23
+FY23,Cash at End of Year,Closing Balance,1412,Annual Report FY23
+FY24,Profit Before Tax,Operating Activities,486,Annual Report FY24
+FY24,Depreciation and Amortization,Operating Activities,717,Annual Report FY24
+FY24,Share-Based Payment Expense (ESOP),Operating Activities,531,Annual Report FY24
+FY24,Finance Costs,Operating Activities,142,Annual Report FY24
+FY24,Interest and Dividend Income,Operating Activities,-871,Annual Report FY24
+FY24,Working Capital Changes,Operating Activities,318,Annual Report FY24
+FY24,Income Tax Paid,Operating Activities,-135,Annual Report FY24
+FY24,Net Cash from Operating Activities,Operating Activities,1188,Annual Report FY24
+FY24,Purchase of Property Plant and Equipment,Investing Activities,-1147,Annual Report FY24
+FY24,Purchase of Intangible Assets,Investing Activities,-64,Annual Report FY24
+FY24,Purchase of Investments,Investing Activities,-16230,Annual Report FY24
+FY24,Proceeds from Sale of Investments,Investing Activities,14580,Annual Report FY24
+FY24,Interest and Dividend Income Received,Investing Activities,804,Annual Report FY24
+FY24,Net Cash from Investing Activities,Investing Activities,-2057,Annual Report FY24
+FY24,Repayment of Lease Liabilities,Financing Activities,-378,Annual Report FY24
+FY24,Interest Paid on Lease Liabilities,Financing Activities,-115,Annual Report FY24
+FY24,Proceeds from Share Issuance (ESOP),Financing Activities,106,Annual Report FY24
+FY24,Net Cash from Financing Activities,Financing Activities,-387,Annual Report FY24
+FY24,Net Change in Cash and Cash Equivalents,Net Change,-1256,Annual Report FY24
+FY24,Cash at Beginning of Year,Opening Balance,1412,Annual Report FY24
+FY24,Cash at End of Year,Closing Balance,1156,Annual Report FY24

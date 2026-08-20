@@ -1,0 +1,4 @@
+fiscal_year,quarters_reported,revenue_from_operations,other_income,total_income,delivery_and_fulfillment_cost,employee_benefit_expense,advertising_and_sales_promotion,other_expenses,total_expenses,adjusted_ebitda,reported_ebitda,profit_after_tax,gross_order_value,total_orders_mn,adj_ebitda_margin_pct,pat_margin_pct,delivery_cost_pct,employee_cost_pct,marketing_cost_pct,other_cost_pct,expense_to_revenue_pct
+FY23,4,7079,677,7756,2594,1478,1342,2795,8209,-650,-1211,-972,28780,643,-9.18,-13.73,36.64,20.88,18.96,39.48,115.96
+FY24,4,12114,871,12985,3997,1648,1801,4403,11849,372,156,351,45516,804,3.07,2.90,33.00,13.60,14.87,36.34,97.81
+FY25,3,14420,768,15188,4805,1812,1327,5351,13295,1051,716,719,53265,800,7.29,4.99,33.32,12.57,9.20,37.11,92.20

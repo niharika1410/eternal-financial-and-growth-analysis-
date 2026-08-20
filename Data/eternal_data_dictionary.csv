@@ -1,0 +1,35 @@
+table_name,column_name,data_type,definition,unit_or_format,source_notes
+eternal_quarterly_financials,quarter,VARCHAR(10),Fiscal Quarter name (e.g. Q1 FY23 to Q3 FY25),Quarter String,BSE/NSE Disclosures
+eternal_quarterly_financials,fiscal_year,VARCHAR(10),Financial year (April to March),FY string,Investor Relations
+eternal_quarterly_financials,calendar_quarter,VARCHAR(10),Corresponding calendar quarter,Quarter String,Standardized
+eternal_quarterly_financials,revenue_operations_inr_cr,DECIMAL(10;2),Consolidated Revenue from Operations,INR Crores,Audited / Limited Review Statements
+eternal_quarterly_financials,other_income_inr_cr,DECIMAL(10;2),Treasury income interest and non-operating gains,INR Crores,Financial Statements
+eternal_quarterly_financials,total_income_inr_cr,DECIMAL(10;2),Revenue from Operations + Other Income,INR Crores,Financial Statements
+eternal_quarterly_financials,delivery_fulfillment_exp_inr_cr,DECIMAL(10;2),Delivery partner payouts and fulfillment expenses,INR Crores,Financial Statements
+eternal_quarterly_financials,employee_benefits_exp_inr_cr,DECIMAL(10;2),Salaries wages and ESOP cost,INR Crores,Financial Statements
+eternal_quarterly_financials,ad_sales_promotion_exp_inr_cr,DECIMAL(10;2),Marketing customer acquisition discounts and promotions,INR Crores,Financial Statements
+eternal_quarterly_financials,other_expenses_inr_cr,DECIMAL(10;2),IT infrastructure rent dark store operating costs,INR Crores,Financial Statements
+eternal_quarterly_financials,total_expenses_inr_cr,DECIMAL(10;2),Total operating and non-operating expenses,INR Crores,Financial Statements
+eternal_quarterly_financials,adjusted_ebitda_inr_cr,DECIMAL(10;2),EBITDA excluding ESOP expenses and rental accounting adjustments,INR Crores,Shareholder Letter Disclosures
+eternal_quarterly_financials,reported_ebitda_inr_cr,DECIMAL(10;2),Statutory reported operating EBITDA,INR Crores,Financial Statements
+eternal_quarterly_financials,pat_inr_cr,DECIMAL(10;2),Profit After Tax (Consolidated Net Profit/Loss),INR Crores,Financial Statements
+eternal_quarterly_financials,gov_total_inr_cr,DECIMAL(10;2),Consolidated Gross Order Value across B2C segments,INR Crores,Operational metrics
+eternal_quarterly_financials,orders_total_millions,DECIMAL(10;2),Consolidated order volume in millions,Million Units,Operational metrics
+eternal_segment_performance,quarter,VARCHAR(10),Fiscal Quarter,Quarter String,Shareholder Letter
+eternal_segment_performance,segment_name,VARCHAR(50),Business Segment (Food Delivery Blinkit Hyperpure Going-Out),Categorical,Segment Reporting
+eternal_segment_performance,segment_revenue_inr_cr,DECIMAL(10;2),Segment revenue recognized,INR Crores,Segment Disclosures
+eternal_segment_performance,segment_gov_inr_cr,DECIMAL(10;2),Segment Gross Order Value,INR Crores,Segment Disclosures
+eternal_segment_performance,adjusted_ebitda_inr_cr,DECIMAL(10;2),Segment Adjusted EBITDA,INR Crores,Segment Disclosures
+eternal_segment_performance,contribution_margin_pct,DECIMAL(5;2),Contribution as percentage of segment GOV,Percentage (%),Shareholder Letter
+eternal_segment_performance,take_rate_pct,DECIMAL(5;2),Revenue as percentage of segment GOV,Percentage (%),Calculated / Reported
+eternal_operational_kpis,food_delivery_gov_cr,DECIMAL(10;2),Food delivery segment GOV,INR Crores,B2C Food Disclosures
+eternal_operational_kpis,food_delivery_orders_mn,DECIMAL(10;2),Total food delivery orders in millions,Million Orders,B2C Food Disclosures
+eternal_operational_kpis,food_delivery_aov_inr,DECIMAL(10;2),Average order value in Food Delivery,INR per order,Calculated: GOV / Orders
+eternal_operational_kpis,food_delivery_mtu_mn,DECIMAL(10;2),Monthly Active Transacting Users in millions,Million Users,Shareholder Letter
+eternal_operational_kpis,blinkit_gov_cr,DECIMAL(10;2),Quick Commerce Blinkit GOV,INR Crores,Quick Commerce Disclosures
+eternal_operational_kpis,blinkit_orders_mn,DECIMAL(10;2),Blinkit total orders in millions,Million Orders,Quick Commerce Disclosures
+eternal_operational_kpis,blinkit_aov_inr,DECIMAL(10;2),Blinkit average order value,INR per order,Calculated: GOV / Orders
+eternal_operational_kpis,blinkit_dark_stores,INTEGER,Total active Blinkit dark stores (micro-warehouses),Count,Quick Commerce Disclosures
+eternal_operational_kpis,blinkit_avg_gov_per_store_per_day_lakhs,DECIMAL(5;2),Average GOV generated per dark store per day,INR Lakhs,Shareholder Letter
+eternal_operational_kpis,hyperpure_revenue_cr,DECIMAL(10;2),Hyperpure B2B Supplies Revenue,INR Crores,B2B Supplies Disclosures
+eternal_operational_kpis,hyperpure_billed_merchants,INTEGER,Number of unique restaurant partners billed in quarter,Count,Shareholder Letter

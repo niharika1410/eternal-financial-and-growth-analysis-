@@ -1,0 +1,45 @@
+quarter,fiscal_year,sort_order,segment_name,segment_revenue_inr_cr,segment_gov_inr_cr,take_rate_pct,revenue_share_of_total_pct
+Q1 FY23,FY23,1,Food Delivery,1172,6430,18.23,71.00
+Q1 FY23,FY23,1,Quick Commerce (Blinkit),164,1186,13.83,9.93
+Q1 FY23,FY23,1,Hyperpure (B2B),273,273,100.00,16.54
+Q1 FY23,FY23,1,Going-Out & Others,42,42,100.00,2.54
+Q2 FY23,FY23,2,Food Delivery,1289,6631,19.44,66.49
+Q2 FY23,FY23,2,Quick Commerce (Blinkit),236,1482,15.92,12.18
+Q2 FY23,FY23,2,Hyperpure (B2B),372,372,100.00,19.19
+Q2 FY23,FY23,2,Going-Out & Others,40,40,100.00,2.06
+Q3 FY23,FY23,3,Food Delivery,1397,6680,20.91,64.41
+Q3 FY23,FY23,3,Quick Commerce (Blinkit),301,1749,17.21,13.87
+Q3 FY23,FY23,3,Hyperpure (B2B),421,421,100.00,19.40
+Q3 FY23,FY23,3,Going-Out & Others,48,48,100.00,2.21
+Q4 FY23,FY23,4,Food Delivery,1434,6569,21.83,61.60
+Q4 FY23,FY23,4,Quick Commerce (Blinkit),363,2046,17.74,15.60
+Q4 FY23,FY23,4,Hyperpure (B2B),478,478,100.00,20.53
+Q4 FY23,FY23,4,Going-Out & Others,52,52,100.00,2.23
+Q1 FY24,FY24,5,Food Delivery,1499,7318,20.48,58.46
+Q1 FY24,FY24,5,Quick Commerce (Blinkit),384,2144,17.91,14.98
+Q1 FY24,FY24,5,Hyperpure (B2B),617,617,100.00,24.07
+Q1 FY24,FY24,5,Going-Out & Others,64,64,100.00,2.50
+Q2 FY24,FY24,6,Food Delivery,1598,7980,20.03,54.81
+Q2 FY24,FY24,6,Quick Commerce (Blinkit),505,2760,18.30,17.32
+Q2 FY24,FY24,6,Hyperpure (B2B),745,745,100.00,25.56
+Q2 FY24,FY24,6,Going-Out & Others,69,69,100.00,2.37
+Q3 FY24,FY24,7,Food Delivery,1704,8486,20.08,51.82
+Q3 FY24,FY24,7,Quick Commerce (Blinkit),644,3542,18.18,19.59
+Q3 FY24,FY24,7,Hyperpure (B2B),859,859,100.00,26.13
+Q3 FY24,FY24,7,Going-Out & Others,81,81,100.00,2.46
+Q4 FY24,FY24,8,Food Delivery,1739,8439,20.61,48.82
+Q4 FY24,FY24,8,Quick Commerce (Blinkit),769,4027,19.10,21.59
+Q4 FY24,FY24,8,Hyperpure (B2B),951,951,100.00,26.70
+Q4 FY24,FY24,8,Going-Out & Others,103,103,100.00,2.89
+Q1 FY25,FY25,9,Food Delivery,1942,9264,20.96,46.16
+Q1 FY25,FY25,9,Quick Commerce (Blinkit),942,4923,19.13,22.40
+Q1 FY25,FY25,9,Hyperpure (B2B),1212,1212,100.00,28.81
+Q1 FY25,FY25,9,Going-Out & Others,110,110,100.00,2.61
+Q2 FY25,FY25,10,Food Delivery,2012,9690,20.76,41.93
+Q2 FY25,FY25,10,Quick Commerce (Blinkit),1156,6132,18.85,24.09
+Q2 FY25,FY25,10,Hyperpure (B2B),1473,1473,100.00,30.69
+Q2 FY25,FY25,10,Going-Out & Others,158,158,100.00,3.29
+Q3 FY25,FY25,11,Food Delivery,2138,10320,20.72,39.48
+Q3 FY25,FY25,11,Quick Commerce (Blinkit),1412,7815,18.07,26.08
+Q3 FY25,FY25,11,Hyperpure (B2B),1660,1660,100.00,30.66
+Q3 FY25,FY25,11,Going-Out & Others,205,205,100.00,3.79
